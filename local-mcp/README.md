@@ -19,15 +19,20 @@ pip install -r requirements.txt
 - `build_p2p_review_bundle`
 - `build_submission_rule_bundle`
 
-本地工具免费。提取结果可交给云端判定 MCP，每次 `tools/call` 扣 `0.01`。
+本地工具免费。提取结果**可选**交给云端判定 MCP，每次 `tools/call` 扣 `0.01`。
 
-对应云端服务：
+对应云端服务（本地输出即云端输入）：
 
-- `consistency-judge`
-- `perf-selector`
-- `personnel-threshold`
-- `p2p-response-judge`
-- `submission-channel-judge`
+| 本地工具（免费） | 产出 | 云端判定（可选，0.01/次） |
+|---|---|---|
+| `build_consistency_bundle` | 一致性数据包 | `consistency-judge/judge_consistency` |
+| `scan_performance_inventory` | 脱敏业绩清单 | `perf-selector/select_performance` |
+| `build_personnel_counts` | 证书/社保交集计数 | `personnel-threshold/judge_personnel_threshold` |
+| `build_p2p_review_bundle` | 点对点应答行级分类 | `p2p-response-judge/judge_p2p_response` |
+| `build_submission_rule_bundle` | 递交包清单+规则摘要 | `submission-channel-judge/judge_submission_channel` |
+
+未配置云端服务时，本地流程完整可用：产出数据包后按需人工核对即可。
+接入方法见 [docs/remote-judgment.md](../docs/remote-judgment.md)。
 
 ## 说明
 

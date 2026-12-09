@@ -1,0 +1,41 @@
+{
+  "_comment": [
+    "Optional remote judgment MCPs (pay-per-call, ~0.01 CNY/successful tools/call).",
+    "Replace <YOUR_SUB2API_KEY> with your own key created at https://api.huishoufengting.online/mcp-square",
+    "(pick the 'bid' group when creating the key).",
+    "These servers are OPTIONAL: every local tool in this repo works fully offline without them.",
+    "Field names vary slightly across MCP clients; some clients use 'transport': 'http' instead of 'type'."
+  ],
+  "mcpServers": {
+    "consistency-judge": {
+      "type": "http",
+      "url": "https://api.huishoufengting.online/mcp/consistency-judge",
+      "headers": { "Authorization": "Bearer <YOUR_SUB2API_KEY>" }
+    },
+    "perf-selector": {
+      "type": "http",
+      "url": "https://api.huishoufengting.online/mcp/perf-selector",
+      "headers": { "Authorization": "Bearer <YOUR_SUB2API_KEY>" }
+    },
+    "personnel-threshold": {
+      "type": "http",
+      "url": "https://api.huishoufengting.online/mcp/personnel-threshold",
+      "headers": { "Authorization": "Bearer <YOUR_SUB2API_KEY>" }
+    },
+    "p2p-response-judge": {
+      "type": "http",
+      "url": "https://api.huishoufengting.online/mcp/p2p-response-judge",
+      "headers": { "Authorization": "Bearer <YOUR_SUB2API_KEY>" }
+    },
+    "submission-channel-judge": {
+      "type": "http",
+      "url": "https://api.huishoufengting.online/mcp/submission-channel-judge",
+      "headers": { "Authorization": "Bearer <YOUR_SUB2API_KEY>" }
+    },
+    "text-compare": {
+      "type": "http",
+      "url": "https://api.huishoufengting.online/mcp/text-compare",
+      "headers": { "Authorization": "Bearer <YOUR_SUB2API_KEY>" }
+    }
+  }
+}

@@ -13,6 +13,9 @@ real personal information in a public issue.
 - Remote services must receive only bounded, versioned JSON.
 - Credentials must never be written into skills, agents, examples, or logs.
 - Logs must not contain raw documents, full names, identity numbers, or keys.
+- The only public service endpoints referenced in this repo are the documented
+  remote judgment services in `docs/remote-judgment.md` and their client-config
+  example. Private/internal endpoints must never be committed.
 
 ## Supported versions
 

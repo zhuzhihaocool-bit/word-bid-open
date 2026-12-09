@@ -58,6 +58,46 @@
 - 点对点应答审查
 - 递交渠道与包校验
 
+## 整体怎么配合用（agent + 技能 + MCP）
+
+同一套流水线，三种用法，按任务自选：
+
+| 用法 | 用什么 | 联网 | 适合 |
+|---|---|---|---|
+| **1. 人直接跑脚本** | 手动执行 `tools/` 脚本 | 不联网 | 一次性修补，手边没有 AI |
+| **2. AI agent 纯本地** | agent 加载 `SKILL.md`，驱动 `local-mcp/` | 不联网 | 日常投标文件审查 |
+| **3. AI agent + 云端判定** | 用法 2 + 可选判定 MCP | 可选，按次计费 | 机器级、带严重度分级的核查 |
+
+技能负责"怎么编排"，AI agent 提供判断力，本地工具干重活，`schemas/`
+是本地↔云端的契约。**用法 2 不注册任何账号即可完整工作**；用法 3 的
+云端判定永远是可选项。
+
+详见 [docs/architecture.md](docs/architecture.md) · 云端接入：
+[docs/remote-judgment.md](docs/remote-judgment.md)
+
+## 路线图
+
+- [ ] 单文件 CLI 入口（`bidtool <子命令>`），把 L0/L2 脚本统一挂载，人和 agent 都好用
+- [ ] 技能包一键安装进支持 Agent-Skills 格式的 agent 宿主
+- [ ] 本地 MCP 打包分发（单文件可执行 / pip 包）
+- [ ] 更多脱敏模板与合成示例
+- [ ] 高风险工具（docx 精细手术、PDF 切片）的单元测试与 CI
+
+## 云端判定服务（可选，按次计费）
+
+`skills/` 下五个工作流技能可以把本地提取、脱敏后的结构化 JSON 包
+**可选地**发给轻量云端规则服务——一致性判定、业绩组合优选、人员门槛、
+点对点应答、递交渠道校验——每次成功调用约 ¥0.01。
+
+**不付费完全不影响正常使用。** 全部本地工具离线可用；未配置云端服务时，
+各工作流自动降级为人工复核模式。云端只接收受限 JSON——不收文件、不跑 OCR、
+不上传原始文档。
+
+- 接入指南（注册 → 建 Key → 充值 → 粘贴配置）：
+  [docs/remote-judgment.md](docs/remote-judgment.md)
+- 现成客户端配置：
+  [examples/client-configs/remote-judgment.mcp.json](examples/client-configs/remote-judgment.mcp.json)
+
 ## 仓库结构
 
 ```text

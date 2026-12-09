@@ -58,6 +58,48 @@ The optional remote services are examples of lightweight JSON-only judgment:
 - point-to-point response audit
 - submission channel and package audit
 
+## How the pieces fit together
+
+Three ways to work with this repo — same pipeline, pick per task:
+
+| Mode | What you use | Network | Best for |
+|---|---|---|---|
+| **1. Human + scripts** | run `tools/` scripts by hand | none | one-off fixes, no AI at hand |
+| **2. AI agent, fully offline** | agent loads a `SKILL.md`, drives `local-mcp/` | none | regular bid review with an AI assistant |
+| **3. AI agent + remote judgment** | mode 2 + optional `judge` MCPs | optional, pay-per-call | machine-grade severity-ranked checking |
+
+Skills describe *how* to orchestrate, the agent provides judgment, local tools
+do the heavy work, and `schemas/` is the local↔remote contract. Mode 2 is fully
+functional without any account; remote judgment in mode 3 is always optional.
+
+Details: [docs/architecture.md](docs/architecture.md) ·
+remote setup: [docs/remote-judgment.md](docs/remote-judgment.md)
+
+## Roadmap
+
+- [ ] Single-file CLI entry (`bidtool <subcommand>`) wrapping the L0/L2 scripts for humans and agents
+- [ ] One-command install of skill packages into agent hosts that read the Agent-Skills format
+- [ ] Packaged local MCP distribution (single executable / pip package)
+- [ ] More sanitized templates and synthetic examples
+- [ ] Unit tests and CI for the top-risk tools (docx surgery, PDF slicing)
+
+## Remote judgment services (optional, pay-per-call)
+
+The five workflow skills under `skills/` can optionally send locally-extracted,
+privacy-preserving JSON bundles to lightweight remote rule services —
+consistency, performance combination selection, personnel thresholds,
+P2P response, submission channel — at about ¥0.01 per successful call.
+
+**The repo is fully usable without them.** Every local tool works offline, and
+each workflow falls back to manual review when no remote service is configured.
+The remote side only accepts bounded JSON; no files, no OCR, no uploads of
+source documents.
+
+- Setup guide (register → create key → top up → paste config):
+  [docs/remote-judgment.md](docs/remote-judgment.md)
+- Ready-made client config:
+  [examples/client-configs/remote-judgment.mcp.json](examples/client-configs/remote-judgment.mcp.json)
+
 ## Repository layout
 
 ```text

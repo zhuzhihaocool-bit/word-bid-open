@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/
+
+# Office and document artifacts
+~$*
+*.tmp
+*.bak
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+*.pdf
+!templates/sanitized/**/*.docx
+!examples/sanitized/**/*.pdf
+
+# Generated test output
+coverage/
+.coverage
+htmlcov/
+test-output/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

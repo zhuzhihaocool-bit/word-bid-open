@@ -1,0 +1,4 @@
+interface:
+  display_name: "投标文件-人员资质"
+  short_description: "核验人员评分资格，整理协会截图、人员汇总和证书图片"
+  default_prompt: "Use $bid-personnel to verify personnel scoring eligibility, collect association evidence, and assemble personnel qualification documents."

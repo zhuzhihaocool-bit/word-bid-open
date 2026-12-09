@@ -1,0 +1,53 @@
+# 通用模块库（所有投标项目共用）
+# 约定：M0=解析、M6=汇编、M7=终审 为保留号；业务模块占 M1-M5
+# 项目 state.yaml 通过 profile: 引用，同名 id 的字段可被项目覆盖
+profile: base
+display_name: 通用模块
+extends: null
+
+modules:
+  - id: M0
+    name: 解析与骨架
+    agent: 解析与骨架
+    state: todo
+    req_ids: []
+    inputs: []
+    outputs: []
+    handoff: 04-过程文档/modules/M0-解析.md
+    must_do:
+      - 评分因素逐项拆解（序号按招标原文照录，重号/断层不得自行改写）
+      - 资格性审查 / 符合性审查 / 评分因素表 三表分别提取
+      - 附件清单核实（份数、编号、格式要求逐项对齐）
+      - 废标红线编号化（FR-01…），供后续模块引用
+      - 输出要求矩阵，供所有后续会话作唯一要求来源
+    open_questions: []
+
+  - id: M6
+    name: 汇编与排版
+    agent: 收口（汇编）
+    state: todo
+    req_ids: []
+    inputs: []
+    outputs: []
+    handoff: 04-过程文档/modules/M6-汇编.md
+    must_do:
+      - 按招标附件顺序合并各模块产出，正文不进上下文（工具直接操作文件）
+      - 目录页码实测（paginate_docx），禁止手填
+      - 评分索引页码按招标原序号标注
+      - 页数/图片数/表格数记账，供终审比对
+    open_questions: []
+
+  - id: M7
+    name: 终审与递交
+    agent: 文档审查
+    state: todo
+    req_ids: []
+    inputs: []
+    outputs: []
+    handoff: 04-过程文档/modules/M7-终审.md
+    must_do:
+      - 资格性 → 符合性 → 评分差距 三层审查，FR 二值判定禁用"存疑"
+      - validate_doc 跑 must/forbidden（旧项目名/旧编号/其他城市名）
+      - PDF 附件逐页核（禁抽样），盖章件与电子源逐版对齐
+      - 递交渠道逐项确认（平台/云存储/纸质份数）
+    open_questions: []

@@ -1,0 +1,33 @@
+# 新增项目类型模板 —— 复制本文件为 <类型名>.yaml 后修改
+#
+# 命名建议：按「标的类型 + 交易方式」，例如
+#   goods-procurement.yaml   货物政府采购（资格 / 技术响应 / 报价 / 售后）
+#   service-negotiation.yaml 服务竞争性谈判（资格 / 技术参数响应 / 分项报价）
+#   engineering.yaml         工程类（资格 / 工程量清单 / 施工组织设计）
+#
+# 三步启用：
+#   1. 改 profile / display_name / extends
+#   2. 在 modules 下增删模块（M0/M6/M7 由 base 提供，不要重复定义）
+#   3. 项目 state.yaml 写 profile: <类型名>，然后跑
+#      python bid_state.py profiles     # 确认已识别
+#      python bid_state.py status       # 确认模块合并结果
+#
+# 编号约定：M0 解析、M6 汇编、M7 终审 为保留号；业务模块用 M1-M5；
+#          特殊项目需要第 6 个业务模块时，项目内 add-module 分配 M51、M52 等。
+
+profile: my-project-type
+display_name: 自定义类型
+extends: base
+
+modules:
+  - id: M1
+    name: 业务模块示例
+    agent: 归口智能体名
+    state: todo
+    req_ids: []
+    inputs: []
+    outputs: []
+    handoff: 04-过程文档/modules/M1-示例.md
+    must_do:
+      - 一条可判定对错的约束，不要写「整理材料」这种无法验收的描述
+    open_questions: []

@@ -1,0 +1,40 @@
+{
+  "mcpServers": {
+    "bid-local": {
+      "command": "python",
+      "args": [
+        "<ABSOLUTE_PATH_TO_REPO>\\local-mcp\\bid_local_mcp.py"
+      ]
+    },
+    "consistency-judge": {
+      "url": "https://api.huishoufengting.online/mcp/consistency-judge",
+      "headers": {
+        "Authorization": "Bearer <投标分组Key>"
+      }
+    },
+    "perf-selector": {
+      "url": "https://api.huishoufengting.online/mcp/perf-selector",
+      "headers": {
+        "Authorization": "Bearer <投标分组Key>"
+      }
+    },
+    "personnel-threshold": {
+      "url": "https://api.huishoufengting.online/mcp/personnel-threshold",
+      "headers": {
+        "Authorization": "Bearer <投标分组Key>"
+      }
+    },
+    "p2p-response-judge": {
+      "url": "https://api.huishoufengting.online/mcp/p2p-response-judge",
+      "headers": {
+        "Authorization": "Bearer <投标分组Key>"
+      }
+    },
+    "submission-channel-judge": {
+      "url": "https://api.huishoufengting.online/mcp/submission-channel-judge",
+      "headers": {
+        "Authorization": "Bearer <投标分组Key>"
+      }
+    }
+  }
+}

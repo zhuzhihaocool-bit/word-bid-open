@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/personnel-counts.schema.json",
+  "title": "Personnel Counts",
+  "type": "object",
+  "required": ["extractor_version", "cert_counts", "cert_social_counts"],
+  "properties": {
+    "extractor_version": { "type": "string" },
+    "cert_counts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "cert_social_counts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "combination_counts": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "required": ["certificates", "count"],
+        "properties": {
+          "certificates": { "type": "array", "items": { "type": "string" } },
+          "count": { "type": "integer", "minimum": 0 },
+          "social_count": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "social_count": { "type": "integer", "minimum": 0 },
+    "raw_names_uploaded": { "const": false }
+  },
+  "additionalProperties": true
+}

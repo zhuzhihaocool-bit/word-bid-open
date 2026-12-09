@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/consistency-bundle.schema.json",
+  "title": "Consistency Bundle",
+  "type": "object",
+  "required": ["extractor_version", "expected_total", "total_mentions"],
+  "properties": {
+    "extractor_version": { "type": "string" },
+    "source": {
+      "type": "object",
+      "properties": {
+        "file_name": { "type": "string" },
+        "sha256": { "type": "string" },
+        "size_bytes": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "expected_total": { "type": ["integer", "null"], "minimum": 1 },
+    "total_mentions": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "required": ["value"],
+        "properties": {
+          "value": { "type": "integer", "minimum": 1 },
+          "locator": { "type": "string" },
+          "text": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "numbering_blocks": { "type": "array", "items": { "type": "object" } },
+    "absolute_claims": { "type": "array", "items": { "type": "object" } },
+    "field_values": { "type": "array", "items": { "type": "object" } },
+    "controlled_fields": { "type": "array", "items": { "type": "object" } },
+    "splice_texts": { "type": "array", "items": { "type": "object" } },
+    "forbidden_patterns": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": true
+}

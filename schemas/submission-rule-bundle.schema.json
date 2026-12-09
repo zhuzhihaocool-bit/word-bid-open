@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/submission-rule-bundle.schema.json",
+  "title": "Submission Rule Bundle",
+  "type": "object",
+  "required": ["schema_version", "extractor_version", "manifest", "rule_sources", "requirements"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "extractor_version": { "const": "bid-local-1.0" },
+    "project_key": { "type": "string" },
+    "package_key": { "type": "string" },
+    "deadline": { "type": "string" },
+    "manifest": {
+      "type": "object",
+      "required": ["price", "technical", "business", "expected_total", "actual_total"],
+      "properties": {
+        "price": { "type": "object" },
+        "technical": { "type": "array", "maxItems": 500 },
+        "business": { "type": "array", "maxItems": 500 },
+        "expected_total": { "type": "integer", "minimum": 0 },
+        "actual_total": { "type": "integer", "minimum": 0 },
+        "missing": { "type": "array" },
+        "collisions": { "type": "array" },
+        "encrypted": { "type": "boolean" },
+        "technical_names_unchanged": { "type": "boolean" },
+        "business_names_unchanged": { "type": "boolean" }
+      }
+    },
+    "rule_sources": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": { "type": "string" },
+          "source_type": {
+            "enum": ["announcement", "front_attachment", "clarification", "other"]
+          },
+          "issued_at": { "type": "string" },
+          "locator": { "type": "string" },
+          "content_hash": { "type": "string" },
+          "excerpt": { "type": "string", "maxLength": 500 }
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement_id": { "type": "string" },
+          "category": { "type": "string" },
+          "source_id": { "type": "string" },
+          "locator": { "type": "string" },
+          "value": {},
+          "confidence": { "type": "number" }
+        }
+      }
+    }
+  }
+}
